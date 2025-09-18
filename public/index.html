@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NUHPANEL | OSB & Yatırım Akışı</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">
+        <img src="img/logo.png" alt="NUHPANEL" class="logo" />
+        <div class="titles">
+          <h1>NUHPANEL</h1>
+          <span class="sub">OSB · Arsa Tahsisi · ÇED · Fabrika Yatırımı</span>
+        </div>
+        <span class="beta">BETA</span>
+      </div>
+
+      <div class="controls">
+        <input id="q" type="search" autocomplete="off"
+               placeholder="Ara: OSB, 'arsa tahsisi', 'ÇED', 'fabrika'..." />
+        <select id="sort" title="Sırala">
+          <option value="time_desc">🎯 En yeni</option>
+          <option value="time_asc">⏳ En eski</option>
+          <option value="source_asc">🏷️ Kaynağa göre</option>
+          <option value="score_desc">🔥 Skora göre</option>
+        </select>
+        <div class="btns">
+          <button id="refreshBtn" title="Yenile">Yenile</button>
+          <button id="pinBtn" class="ghost" title="Sadece sabitlenenleri göster/gizle">Pin</button>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span id="lastUpdate" class="pill">Son güncelleme: —</span>
+        <span id="count" class="pill">0 kayıt</span>
+        <span id="status" class="pill muted" style="display:none"></span>
+      </div>
+      <div class="src-filters" id="sourceFilters"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="list" class="grid skeleton"></div>
+    <div id="empty" class="empty" style="display:none">Sonuç bulunamadı. “Yenile” deneyin.</div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap small">
+      <div>Veriler: Google News sorguları (OSB/ÇED), İl ÇED/OSB sayfaları (uyumlu olanlar).</div>
+      <div>KVKK: Sadece alenî başlık ve bağlantılar listelenir. Saatlik otomatik yenileme aktiftir.</div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
